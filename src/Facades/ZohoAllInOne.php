@@ -112,6 +112,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static array createInventoryAdjustment(array $payload, int|string $organization_id, int|null $internal_organization_id = null)
  * @method static array deleteInventoryAdjustment(int|string $inventory_adjustment_id, int|string $organization_id, int|null $internal_organization_id = null)
  * @method static array getItemBatches(int|string $item_id, int|string $organization_id, int|null $internal_organization_id = null)
+ * @method static array updateItemBatch(int|string $batch_id, array $payload, int|string $organization_id, int|null $internal_organization_id = null)
  * @method static mixed getCRMDealV6(int $deal_id)
  * @method static mixed createDeal(array $data)
  * @method static mixed updateDealV6(array $data = [])

@@ -688,6 +688,12 @@ class ZohoAllInOne
     {
         return ZohoItemBatchController::getItemBatches($item_id, $organization_id, $internal_organization_id);
     }
+
+    /** UNVERIFIED on the Books host — see ZohoItemBatchController::updateBatch(). */
+    public static function updateItemBatch($batch_id, array $payload, $organization_id, $internal_organization_id = null)
+    {
+        return ZohoItemBatchController::updateBatch($batch_id, $payload, $organization_id, $internal_organization_id);
+    }
     // end - item batches functions
 
     // start - deals functions
