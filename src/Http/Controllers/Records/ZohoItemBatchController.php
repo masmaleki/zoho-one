@@ -49,6 +49,20 @@ class ZohoItemBatchController
         ];
     }
 
+    /**
+     * PUT /books/v3/items/batches/{batch_id} — change the details of an existing batch.
+     *
+     * Documented for Zoho Inventory ("Update a batch", PUT /inventory/v1/items/batches/{batch_id}; body:
+     * batch_number, manufacturer_batch_number, manufactured_date, expiry_date — none required). The
+     * Books host is UNVERIFIED for it: an answer of HTTP 404 / Zoho code 5 means the endpoint is absent.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    public static function updateBatch($batch_id, array $payload, $organization_id, $internal_organization_id = null)
+    {
+        return ZohoBooksInventoryRequest::send('PUT', '/items/batches/' . rawurlencode((string) $batch_id), $organization_id, $payload, [], $internal_organization_id);
+    }
+
     /** @param array<string, mixed> $response */
     private static function endpointMissing(array $response): bool
     {
